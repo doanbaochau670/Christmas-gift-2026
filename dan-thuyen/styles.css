@@ -232,6 +232,7 @@ h1 em {
 }
 
 .wish[hidden],
+.open-button[hidden],
 .replay-button[hidden] {
   display: none;
 }

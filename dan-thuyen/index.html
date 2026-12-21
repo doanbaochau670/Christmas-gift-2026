@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090c18">
+    <meta name="description" content="Một đêm Giáng Sinh lung linh, dành riêng cho Đan Thuyên.">
+    <title>Một lời chúc Giáng Sinh dành cho Đan Thuyên</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Đi đến lời chúc</a>
+    <div class="snowfall" aria-hidden="true"></div>
+
+    <div class="page-shell" id="greeting">
+      <header class="topline">
+        <p class="edition"><span aria-hidden="true">✦</span> ĐÊM THÁNG MƯỜI HAI <span class="edition__divider" aria-hidden="true">/</span> 2026</p>
+        <button class="motion-control" type="button" aria-pressed="false">
+          <span class="motion-control__icon" aria-hidden="true">Ⅱ</span>
+          <span class="motion-control__label">Tạm dừng chuyển động</span>
+        </button>
+      </header>
+
+      <main class="story" id="main">
+        <section class="story__copy" aria-labelledby="story-title">
+          <p class="eyebrow"><span aria-hidden="true"></span>MỘT ÁNH ĐÈN NHỎ, GỬI ĐẾN ĐAN THUYÊN</p>
+          <h1 id="story-title">Đêm nay,<br>một lời<br>chúc riêng<br><em>cho bạn.</em></h1>
+          <p class="story__intro">Giữa trời đông yên ắng, có một chiếc đèn đang giữ hộ một lời chúc dành riêng cho bạn.</p>
+
+          <div class="wish" id="wish" aria-live="polite" aria-atomic="true" hidden>
+            <span class="wish__rule" aria-hidden="true"></span>
+            <p class="wish__label">DÀNH RIÊNG CHO ĐAN THUYÊN</p>
+            <h2 tabindex="-1">Chúc bạn học Đan Thuyên của tuiiii một Giáng sinh vui vẻeeeeee!</h2>
+            <p class="wish__signoff">Mong đêm nay dịu dàng như ánh đèn nhỏ này <span aria-hidden="true">✦</span></p>
+          </div>
+
+          <div class="actions">
+            <button class="open-button" type="button" aria-controls="wish" aria-expanded="false">
+              <span class="open-button__text">Thắp sáng lời chúc</span>
+              <span class="open-button__icon" aria-hidden="true">↗</span>
+            </button>
+            <button class="replay-button" type="button" hidden>
+              <span aria-hidden="true">↺</span> Xem lại từ đầu
+            </button>
+          </div>
+          <p class="interaction-hint">Chạm hoặc nhấn để mở lời chúc</p>
+        </section>
+
+        <figure class="night-scene" role="img" aria-labelledby="scene-caption">
+          <div class="scene__stars" aria-hidden="true">
+            <i class="scene-star scene-star--one" data-depth="0.5"></i>
+            <i class="scene-star scene-star--two" data-depth="-0.35"></i>
+            <i class="scene-star scene-star--three" data-depth="0.2"></i>
+            <i class="scene-star scene-star--four" data-depth="-0.5"></i>
+            <i class="scene-star scene-star--five" data-depth="0.4"></i>
+            <i class="scene-star scene-star--six" data-depth="-0.2"></i>
+            <i class="scene-star scene-star--seven" data-depth="0.3"></i>
+            <i class="scene-star scene-star--eight" data-depth="-0.4"></i>
+          </div>
+          <div class="lantern-halo" data-depth="0.18" aria-hidden="true"></div>
+
+          <svg class="lantern-artwork" viewBox="0 0 700 730" aria-hidden="true" data-depth="0.32">
+            <defs>
+              <radialGradient id="lantern-glow">
+                <stop offset="0" stop-color="#fff5c9" stop-opacity=".98"/>
+                <stop offset=".22" stop-color="#ffd893" stop-opacity=".76"/>
+                <stop offset=".64" stop-color="#eba75f" stop-opacity=".19"/>
+                <stop offset="1" stop-color="#eba75f" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="glass-fill" x1=".2" y1="0" x2=".8" y2="1">
+                <stop offset="0" stop-color="#ffebbe" stop-opacity=".24"/>
+                <stop offset=".48" stop-color="#e89c54" stop-opacity=".12"/>
+                <stop offset="1" stop-color="#ffdb9a" stop-opacity=".23"/>
+              </linearGradient>
+              <linearGradient id="paper-fill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffdfa1"/>
+                <stop offset=".48" stop-color="#e8aa66"/>
+                <stop offset="1" stop-color="#bd7652"/>
+              </linearGradient>
+              <filter id="soft-glow" x="-150%" y="-150%" width="400%" height="400%">
+                <feGaussianBlur stdDeviation="30"/>
+              </filter>
+            </defs>
+
+            <path class="orbit orbit--wide" d="M92 355c23-128 145-224 284-214 136 9 228 115 231 229s-100 225-250 224S66 496 92 355Z"/>
+            <path class="orbit orbit--inner" d="M162 361c12-95 95-165 193-164 96 1 173 72 176 166 4 94-78 167-181 164-102-3-200-71-188-166Z"/>
+            <circle class="burst-glow" cx="350" cy="356" r="152" fill="url(#lantern-glow)" filter="url(#soft-glow)"/>
+
+            <g class="spark-rays">
+              <path d="M350 156v72m0 255v72M150 356h78m244 0h78M209 214l55 55m172 172 55 55m0-282-55 55m-172 172-55 55"/>
+              <path d="m275 169 15 36m120 302 15 36m-256-121 38 14m296 109 37 15m-337-289 37 15m264 105 36 15m-174 74-15 38m-109-296-15 37m289 265-15 37"/>
+            </g>
+            <g class="spark-dots">
+              <circle cx="350" cy="137" r="3"/><circle cx="350" cy="577" r="3"/>
+              <circle cx="128" cy="356" r="3"/><circle cx="572" cy="356" r="3"/>
+              <circle cx="194" cy="200" r="3"/><circle cx="507" cy="511" r="3"/>
+              <circle cx="506" cy="203" r="3"/><circle cx="196" cy="509" r="3"/>
+              <circle cx="283" cy="178" r="2"/><circle cx="422" cy="537" r="2"/>
+            </g>
+
+            <g class="constellation">
+              <path d="m169 330 39-48 38 36 34-62m183 160 50 10 18 42 39-17"/>
+              <circle cx="169" cy="330" r="4"/><circle cx="208" cy="282" r="3"/>
+              <circle cx="246" cy="318" r="3"/><circle cx="280" cy="256" r="4"/>
+              <circle cx="551" cy="416" r="4"/><circle cx="569" cy="458" r="3"/>
+              <circle cx="608" cy="441" r="4"/>
+            </g>
+
+            <path class="ridge ridge--far" d="m0 568 74-73 45 26 72-93 54 62 75-83 72 86 55-45 75 54 72-32 106 75v162H0Z"/>
+            <path class="ridge ridge--near" d="m0 622 100-77 72 43 90-77 68 57 78-74 79 74 75-55 82 47 76-42v143H0Z"/>
+            <g class="tree-line">
+              <path d="m34 600 38-104 38 104H86v51H58v-51Zm143 12 33-88 34 88h-24v43h-20v-43Zm382-5 38-104 38 104h-27v51h-23v-51Zm106 13 31-83 32 83h-23v39h-18v-39Z"/>
+            </g>
+            <path class="snow-ground" d="M0 656c94-28 152 17 241-1 87-18 169-23 254-3 70 17 140-16 205-7v85H0Z"/>
+
+            <g class="lantern">
+              <path class="lantern__hanger" d="M350 215v30m-20-10h40"/>
+              <path class="lantern__cap" d="m316 268 13-27h42l13 27-16 12h-36Z"/>
+              <path class="lantern__rim" d="M307 281h86l-9 13h-68Z"/>
+              <path class="lantern__body" d="M312 292c-17 32-26 82-22 136 5 61 24 99 60 112 36-13 55-51 60-112 4-54-5-104-22-136Z"/>
+              <path class="lantern__glass" d="M312 292c-17 32-26 82-22 136 5 61 24 99 60 112 36-13 55-51 60-112 4-54-5-104-22-136Z"/>
+              <path class="lantern__shine" d="M319 310c-12 31-16 66-15 100m73-89c9 33 11 67 8 98"/>
+              <path class="lantern__base" d="M310 533h80l-11 19h-58Z"/>
+              <circle class="lantern__heart-glow" cx="350" cy="403" r="78"/>
+              <path class="lantern__flame" d="M350 359c17 20 24 32 19 48 16-13 23-3 20 12-4 23-21 38-39 38s-35-15-39-38c-3-16 6-25 20-12-5-17 3-28 19-48Z"/>
+              <path class="lantern__flame-core" d="M350 397c10 12 13 19 9 29 9-7 14-1 12 8-2 12-11 19-21 19s-19-7-21-19c-2-9 3-15 12-8-4-10 0-17 9-29Z"/>
+            </g>
+          </svg>
+
+          <figcaption class="scene-caption" id="scene-caption">
+            <span class="scene-caption__sparkle" aria-hidden="true">✳</span>
+            <span>Một đốm sáng nhỏ giữa trời đêm</span>
+          </figcaption>
+        </figure>
+      </main>
+
+      <footer class="footer-note">
+        <span aria-hidden="true">✦</span> Đêm dài đến đâu rồi cũng có một ánh sáng chờ mình <span aria-hidden="true">✦</span>
+      </footer>
+    </div>
+  </body>
+</html>

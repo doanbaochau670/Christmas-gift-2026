@@ -39,6 +39,7 @@ if (musicWidget) {
     }
   }
 
+  audio.loop = true;
   audio.volume = 0.6;
   volume.value = "60";
   volume.setAttribute("aria-valuetext", "60%");

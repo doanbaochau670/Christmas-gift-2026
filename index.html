@@ -111,24 +111,26 @@
         <span aria-hidden="true">✧</span> Cục cứt, cục ị, boo <span aria-hidden="true">✧</span>
       </footer>
     </main>
-      <aside class="music-widget" data-music-widget aria-label="Nhạc Giáng sinh">
-        <button class="music-toggle" type="button" data-music-toggle aria-controls="music-panel" aria-expanded="false" aria-pressed="false" aria-label="Phát All I Want for Christmas Is You của Mariah Carey">
-          <span class="music-toggle__icon" aria-hidden="true">♫</span>
-          <span data-music-label>Phát nhạc</span>
-        </button>
-        <section class="music-panel" id="music-panel" data-music-panel aria-label="Trình phát nhạc" hidden>
-          <div class="music-panel__heading">
-            <div>
-              <p class="music-panel__artist">Mariah Carey</p>
-              <p class="music-panel__title">All I Want for Christmas Is You</p>
-            </div>
-            <button class="music-close" type="button" data-music-close aria-label="Đóng trình phát nhạc">×</button>
+    <aside class="music-widget" data-music-widget aria-label="Nhạc Giáng sinh">
+      <audio data-music-audio preload="none" src="assets/christmas-original.mp3"></audio>
+      <button class="music-toggle" type="button" data-music-toggle aria-controls="music-panel" aria-expanded="false" aria-pressed="false" aria-label="Phát nhạc Giáng sinh">
+        <span class="music-toggle__icon" aria-hidden="true">♫</span>
+        <span data-music-label>Phát nhạc</span>
+      </button>
+      <section class="music-panel" id="music-panel" data-music-panel aria-label="Trình phát nhạc" hidden>
+        <div class="music-panel__heading">
+          <div>
+            <p class="music-panel__artist">Nhạc tự sáng tác</p>
+            <p class="music-panel__title">Giai điệu Giáng sinh</p>
           </div>
-          <div class="music-player"><div data-music-player></div></div>
-          <p class="music-status" data-music-status role="status" aria-live="polite">Bài hát chỉ phát khi bạn nhấn Phát.</p>
-          <a class="music-official-link" href="https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn" target="_blank" rel="noopener noreferrer">Mở bài hát chính thức trên Spotify</a>
-          <a class="music-official-link" href="https://www.youtube.com/watch?v=yXQViqx6GMY" target="_blank" rel="noopener noreferrer">Mở video chính thức trên YouTube</a>
-        </section>
-      </aside>
+          <button class="music-close" type="button" data-music-close aria-label="Đóng trình phát nhạc">×</button>
+        </div>
+        <label class="music-volume" for="music-volume">
+          <span>Âm lượng</span>
+          <input id="music-volume" data-music-volume type="range" min="0" max="100" step="1" value="60" aria-valuetext="60%">
+        </label>
+        <p class="music-status" data-music-status role="status" aria-live="polite">Đang thử phát nhạc. Nếu chưa nghe, nhấn Phát nhạc.</p>
+      </section>
+    </aside>
   </body>
 </html>

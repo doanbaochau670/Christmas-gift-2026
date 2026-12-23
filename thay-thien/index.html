@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giáng sinh gửi Thầy Thiện</title>
+<meta name="claude:search" content="Thiệp Giáng sinh 3D cuộn trang gửi Thầy Thiện. Cuộn để đi qua căn nhà gỗ, lối mòn ánh đèn, cây thông và quả cầu tuyết.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;background:#1E243B;color:#fff;font-family:'Be Vietnam Pro',system-ui,sans-serif}
+canvas{position:fixed;inset:0;display:block}
+#track{height:800vh}
+nav{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:linear-gradient(#1e243bcc,#1e243b00)}
+button{font:inherit;color:#fff;background:none;border:0;cursor:pointer;padding:8px 10px;border-radius:99px}
+button:hover{background:#ffffff1f}button:focus-visible{outline:2px solid #FFAE42}
+#count{margin-left:auto;border:1px solid #FFAE42;color:#ffd9a0;border-radius:99px;padding:5px 12px;font-size:13px}
+.t{position:fixed;z-index:1;left:6vw;top:50%;width:min(440px,84vw);margin:0;font:500 clamp(24px,3.2vw,40px)/1.4 'Playfair Display',Georgia,serif;text-shadow:0 1px 3px #0a0f22,0 2px 14px #0a0f22,0 0 30px #0a0f22cc;opacity:0;pointer-events:none}
+#end{left:50%;top:auto;bottom:calc(5vh + env(safe-area-inset-bottom,0px));width:90vw;text-align:center}
+#end button{display:block;margin:14px auto 0;background:#FFAE42;color:#1E243B;font:500 15px 'Be Vietnam Pro',sans-serif;padding:12px 22px}
+@media(max-aspect-ratio:1/1){.t:not(#end){top:auto;bottom:8vh}}
+#grain{position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style></head><body>
+<div id="grain"></div>
+<nav><button data-s="3">Lights</button><button data-s="2">Path</button><button data-s="6">Tree</button><button data-s="7">Wishes</button><span id="count"></span></nav>
+<p class="t">Gửi Thầy Thiện, một góc nhỏ ấm áp mùa Giáng sinh.</p>
+<p class="t">Kính chúc Thầy luôn có những giây phút bình yên bên gia đình.</p>
+<p class="t">Cảm ơn Thầy đã luôn tận tâm dẫn dắt chúng em trong suốt năm qua.</p>
+<p class="t">Chúc Thầy một mùa lễ ngập tràn ánh sáng, niềm vui và thật nhiều sức khỏe.</p>
+<p class="t">Mong rằng những điều tốt đẹp và bình an nhất sẽ luôn đồng hành cùng Thầy.</p>
+<p class="t"></p>
+<p class="t">Chúc công việc giảng dạy của Thầy luôn thuận lợi và gặt hái thật nhiều thành công.</p>
+<div class="t" id="end">Em chúc thầy một Giáng sinh vui vẻ ạ!<button id="shake">Lắc quả cầu tuyết</button></div>
+<div id="track"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+const $=s=>document.querySelectorAll(s),texts=$('.t');
+const max=()=>document.documentElement.scrollHeight-innerHeight;
+$('nav button').forEach(b=>b.onclick=()=>scrollTo({top:max()*b.dataset.s/7,behavior:'smooth'}));
+(()=>{const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate());let x=new Date(n.getFullYear(),11,25);const k=Math.round((x-d)/864e5);
+document.getElementById('count').textContent=k>0?`Còn ${k} ngày đến Giáng sinh`:'Giáng sinh an lành';})();
+let p=0,shake=0;
+function ui(){texts.forEach((e,i)=>{const o=Math.max(0,Math.min(1,1.8-3.4*Math.abs(p-i)));e.style.opacity=o;
+e.style.transform=`translate(${i==7?'-50%':'0'},${(1-o)*30}px)`;if(i==7){e.style.pointerEvents=o>.5?'auto':'none';e.style.visibility=o?'visible':'hidden'}})}
+ui();
+if(!window.THREE){addEventListener('scroll',()=>{p=scrollY/max()*7;ui()})}else{
+const T=THREE,R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));document.body.prepend(R.domElement);R.toneMapping=T.LinearToneMapping;R.toneMappingExposure=.8;
+const S=new T.Scene(),C=new T.PerspectiveCamera(50,1,.1,300),dusk=new T.Color('#7a7db0'),night=new T.Color('#3a4a7c');
+S.background=dusk.clone();S.fog=new T.Fog(dusk.clone(),22,95);
+S.add(new T.HemisphereLight(0x8fa0d8,0x3a3266,.46));const sun=new T.DirectionalLight(0xb8c8f0,.3);sun.position.set(-5,10,6);S.add(sun);
+const gm=new T.DataTexture(new Uint8Array([90,90,90,135,135,135,200,200,200,255,255,255]),4,1,T.RGBFormat);gm.minFilter=gm.magFilter=T.LinearFilter;gm.needsUpdate=true;
+const L=c=>{const m=new T.MeshToonMaterial({color:c,gradientMap:gm});m.onBeforeCompile=s=>s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>','gl_FragColor.rgb+=vec3(.16,.2,.42)*pow(1.-abs(dot(normal,normalize(vViewPosition))),3.);');return m},B=c=>new T.MeshBasicMaterial({color:c,fog:false,toneMapped:false});
+function add(g,m,x,y,z,par=S){const o=new T.Mesh(g,m);o.position.set(x,y,z);par.add(o);return o}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+{const g=new T.PlaneGeometry(300,400,200,260),a=g.attributes.position,col=[],base=new T.Color(0x9db0d2),tmp=new T.Color();
+const bleed=[[2,-4,0xffb060,5],[2,-18,0xff8a8a,4],[-2,-23,0x8fe8b8,4],[2,-28,0x8fbcff,4],[-2,-33,0xffc070,4],[0,-51,0xffb860,5],[0,-93,0xffa866,8]];
+for(let i=0;i<a.count;i++){const x=a.getX(i),z=-a.getY(i)-80,n=Math.sin(x*.31+Math.sin(z*.17)*2)*Math.sin(z*.23+x*.11),side=Math.min(1,Math.max(0,(Math.abs(x)-4)/5));
+a.setZ(i,side*(n*.8+.5)+n*.05);tmp.copy(base).lerp(new T.Color(n>0?0xb0c4de:0x8497bc),Math.abs(n)*.7);
+for(const[bx,bz,c,r]of bleed){const w=Math.max(0,1-Math.hypot(x-bx,z-bz)/r);if(w)tmp.lerp(new T.Color(c),w*.4)}tmp.multiplyScalar(1-Math.min(.35,Math.max(0,-z-15)/220));col.push(tmp.r,tmp.g,tmp.b)}
+g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals();const m=L(0xffffff);m.vertexColors=true;add(g,m,0,0,-80).rotation.x=-Math.PI/2}
+function fluff(r,h){const g=new T.ConeGeometry(r,h,28,4,true),a=g.attributes.position;
+for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),q=Math.atan2(x,z),low=.5-y/h,s=1+low*(.2*Math.sin(q*9+y*3)+.11*Math.sin(q*17));
+a.setXYZ(i,x*s,y-low*h*.13*(1+Math.sin(q*9+y*3)),z*s)}g.computeVertexNormals();return g}
+const cv=document.createElement('canvas');cv.width=cv.height=64;const c=cv.getContext('2d'),gr=c.createRadialGradient(32,32,0,32,32,32);
+gr.addColorStop(0,'#fff');gr.addColorStop(.3,'#fff8');gr.addColorStop(1,'#fff0');c.fillStyle=gr;c.fillRect(0,0,64,64);
+const dot=new T.CanvasTexture(cv),glows=[];
+function glow(col,x,y,z,s){const o=new T.Sprite(new T.SpriteMaterial({map:dot,color:col,blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:.8}));o.position.set(x,y,z);o.scale.set(s,s,1);S.add(o);glows.push(o);return o}
+// rừng thông
+const green=L(0x2c5a58),snowM=L(0xaebbdd),cone=fluff(1,1),N=260,
+forest=[green,snowM].map(m=>{const a=[0,1,2,3].map(()=>{const i=new T.InstancedMesh(cone,m,N);i.frustumCulled=false;S.add(i);return i});return a});
+const o=new T.Object3D();
+for(let n=0;n<N;n++){const z=24-Math.random()*150,side=n%2?1:-1,near=z<-78?11:(z>-14?9:5),x=side*(near+Math.random()*18),h=4+Math.random()*5;
+for(let t=0;t<4;t++){const w=h*.3*(1-t*.2),y=h*(.25+t*.2);
+o.position.set(x,y,z);o.scale.set(w,h*.32,w);o.updateMatrix();forest[0][t].setMatrixAt(n,o.matrix);
+o.position.y=y+h*.075;o.scale.set(w*.72,h*.19,w*.72);o.updateMatrix();forest[1][t].setMatrixAt(n,o.matrix)}}
+// nhà gỗ
+const house=new T.Group();house.position.set(3.2,0,-5);house.rotation.y=-.45;S.add(house);
+const sh=new T.Shape();[[-2,0],[2,0],[2,2.4],[0,4.4],[-2,2.4]].forEach((q,i)=>sh[i?'lineTo':'moveTo'](...q));
+add(new T.ExtrudeGeometry(sh,{depth:5,bevelEnabled:false}),L(0x6b4029),0,0,-2.5,house);
+for(const s of[-1,1])add(new T.BoxGeometry(3.25,.3,5.5),L(0x7f8cbc),s*1.12,3.5,0,house).rotation.z=-s*Math.PI/4;
+const warm=B(0xffbd4a),wood=B(0x3a2418);
+add(new T.PlaneGeometry(1.5,2.9),warm,0,1.55,2.52,house);
+add(new T.BoxGeometry(.07,2.9,.05),wood,0,1.55,2.54,house);add(new T.BoxGeometry(1.5,.07,.05),wood,0,2,2.54,house);
+for(const z of[-1.2,.8]){add(new T.PlaneGeometry(.9,1),warm,-2.02,1.4,z,house).rotation.y=-Math.PI/2}
+const hl=new T.PointLight(0xff9d3c,1.5,7,1.5);hl.position.set(1.6,1.3,-1.7);S.add(hl);glow(0xffae42,2,1.6,-1.8,3).material.opacity=.18;
+const pool=add(new T.PlaneGeometry(5,6),new T.MeshBasicMaterial({map:dot,color:0xff9a3a,transparent:true,opacity:.32,blending:T.AdditiveBlending,depthWrite:false}),1.6,.08,-1.8);pool.rotation.set(-Math.PI/2,0,-.45);
+// dây đèn
+const cols=[0xe8503f,0xf6c453,0x4fd1b5,0x7fb2f0,0xff9a4a];
+for(let k=0,z=-13;z>-42;z-=5,k++){const pts=[];for(let i=0;i<=8;i++){const x=-5+i*1.25,y=4.8-Math.sin(i/8*Math.PI)*1.1;pts.push(new T.Vector3(x,y,z));
+if(i%8){const col=cols[(i+k)%5];add(new T.SphereGeometry(.13,10,8),B(col),x,y-.16,z);glow(col,x,y-.16,z,1.3)}}
+S.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x151a2c})));
+const pl=new T.PointLight(cols[k%5],1.1,9);pl.position.set(k%2?2:-2,1.5,z);S.add(pl)}
+// món quà nhỏ
+const gold=new T.MeshToonMaterial({color:0xecb448,emissive:0x3a2600,gradientMap:gm}),red=new T.MeshToonMaterial({color:0xd2463c,emissive:0x2a0505,gradientMap:gm}),white=L(0xffffff);
+const V=(a)=>a.map(q=>new T.Vector2(...q));
+add(new T.LatheGeometry(V([[.45,0],[.34,.12],[.26,.5],[.12,.66],[0,.68]]),24),gold,-1.5,.05,-50);
+add(new T.CylinderGeometry(.28,.24,.55,24),white,1.2,.3,-51.5);add(new T.TorusGeometry(.16,.05,8,20),white,1.5,.32,-51.5);
+add(new T.SphereGeometry(.32,24,18),red,.2,.32,-53);add(new T.SphereGeometry(.3,24,18),white,-1,.3,-54.5);
+for(let i=0;i<3;i++)add(new T.BoxGeometry(1.1-i*.08,.14,.7),L(i%2?0xdce4f2:0x8e3b46),1.7,.08+i*.14,-49).rotation.y=-.4;
+for(const z of[-50,-53]){const l=new T.PointLight(0xffae42,1.3,6);l.position.set(0,1.8,z);S.add(l);glow(0xffae42,0,.2,z,3).material.opacity=.25}
+// cây Noel
+const Z=-96;
+for(let t=0;t<7;t++){const w=3.6-t*.45,y=1.6+t*1.05;add(fluff(w,2),green,0,y,Z).rotation.y=t;add(fluff(w*.76,1.35),snowM,0,y+.4,Z).rotation.y=t}
+const lit=c=>{const m=new T.MeshToonMaterial({color:c,emissive:c,emissiveIntensity:.75,gradientMap:gm});m.toneMapped=false;return m},tRed=lit(0xe8453a),tGold=lit(0xffc445);
+for(const x of[-4.5,4.5]){const l=new T.PointLight(0xffc878,1.15,11,1.5);l.position.set(x,x<0?3.5:5.5,Z+4);S.add(l)}
+for(let i=0;i<60;i++){const f=i/60,a=i*2.4,y=1.1+f*7,r=3.45*(1-f*.82),x=Math.cos(a)*r,z=Z+Math.sin(a)*r;
+if(i%3){const col=cols[i%5];add(new T.SphereGeometry(.09,8,6),B(col),x,y,z);glow(col,x,y,z,1.35)}
+else if(i%4)add(new T.SphereGeometry(.26,16,12),i%2?tRed:tGold,x,y,z);else add(new T.ConeGeometry(.22,.4,14),tGold,x,y,z)}
+const star=new T.Shape();for(let i=0;i<10;i++){const a=i*Math.PI/5+Math.PI/2,r=i%2?.3:.7;star[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}
+add(new T.ExtrudeGeometry(star,{depth:.15,bevelEnabled:false}),new T.MeshBasicMaterial({color:0xffe9a0,toneMapped:false}),0,9.2,Z);glow(0xffd166,0,9.2,Z+.3,3.4);
+const tl=new T.PointLight(0xffae42,1.6,18);tl.position.set(0,3,Z+6);S.add(tl);
+// quả cầu tuyết
+const globe=new T.Group();globe.position.set(0,5,Z);S.add(globe);
+const glass=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{a:{value:0}},
+vertexShader:'varying vec3 n,v;void main(){vec4 m=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=-m.xyz;gl_Position=projectionMatrix*m;}',
+fragmentShader:'uniform float a;varying vec3 n,v;void main(){vec3 N=normalize(n);float f=pow(1.-abs(dot(N,normalize(v))),2.5);float s=pow(max(dot(N,normalize(vec3(-.5,.6,.65))),0.),40.);float q=smoothstep(.93,.96,dot(N,normalize(vec3(-.55,.55,.6)))+.012*sin(N.y*40.))+.6*smoothstep(.985,.993,dot(N,normalize(vec3(.6,-.25,.75))));gl_FragColor=vec4(mix(vec3(.72,.7,1.),vec3(1.,.97,.9),q),(f*.75+q*.4+s*.2+.03)*a);}'});
+add(new T.SphereGeometry(6.6,64,48),glass,0,0,0,globe);
+const wc=document.createElement('canvas');wc.width=512;wc.height=128;const w2=wc.getContext('2d');w2.fillStyle='#7a4a2e';w2.fillRect(0,0,512,128);
+for(let i=0;i<90;i++){w2.strokeStyle=i%3?'#4a2a1a66':'#c0875055';w2.lineWidth=rnd(1,4);w2.beginPath();const y=rnd(0,128);w2.moveTo(0,y);w2.bezierCurveTo(170,y+rnd(-14,14),340,y+rnd(-14,14),512,y);w2.stroke()}
+const base=add(new T.CylinderGeometry(4.8,5.8,2.2,48),new T.MeshToonMaterial({map:new T.CanvasTexture(wc),gradientMap:gm,transparent:true}),0,-5.6,0,globe);
+const rim=add(new T.TorusGeometry(4.85,.22,10,64),new T.MeshToonMaterial({color:0xd9a752,emissive:0x2a1800,gradientMap:gm,transparent:true}),0,-4.5,0,globe);rim.rotation.x=Math.PI/2;
+// tuyết
+function snow(n,size,fill){const a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set(fill(),i*3);const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(a,3));
+const m=new T.PointsMaterial({size,map:dot,transparent:true,depthWrite:false});const s=new T.Points(g,m);s.frustumCulled=false;S.add(s);return s}
+const layers=[[900,.09,.6],[300,.18,1],[45,.6,.5]].map(([n,s,v])=>{const o=snow(n,s,()=>[rnd(-18,18),rnd(0,16),rnd(-32,s>.5?-5:2)]);if(s>.5)o.material.opacity=.3;return{s:o,v}});
+const inner=snow(1200,.17,()=>{let v;do v=[rnd(-6,6),rnd(-4,6),rnd(-6,6)];while(Math.hypot(...v)>6.2);return v});globe.add(inner);
+const sky=add(new T.SphereGeometry(200,32,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{t:{value:0},h:{value:S.fog.color}},
+vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:`uniform float t;uniform vec3 h;varying vec3 d;
+float H(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+1.),f.x),f.y);}
+float F(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*N(p);p*=2.1;a*=.5;}return v;}
+void main(){vec3 n=normalize(d);vec2 q=vec2(atan(n.x,-n.z),n.y);
+vec3 mid=vec3(.141,.231,.404),top=vec3(.078,.114,.22);
+vec3 c=mix(h,mid,smoothstep(0.,.18,q.y));c=mix(c,top,smoothstep(.18,.55,q.y));
+c+=vec3(.16,.07,.12)*exp(-pow((q.y-.07)/.07,2.))+(F(q*7.)-.5)*.06;
+float m=exp(-pow((q.y-.27-.22*q.x)/.085,2.))*F(q*11.+3.);c+=vec3(.34,.32,.52)*m*m*1.5;
+vec2 g=q*70.,i=floor(g);c+=step(.94-m*.12,H(i))*smoothstep(.2,0.,length(fract(g)-.5))*.8;
+g=q*13.;i=floor(g);vec2 f=fract(g)-.5-(vec2(H(i+3.),H(i+7.))-.5)*.5;
+c+=step(.83,H(i+9.))*(exp(-abs(f.x)*60.-abs(f.y)*13.)+exp(-abs(f.y)*60.-abs(f.x)*13.))*(.6+.4*sin(t*1.6+H(i)*30.))*vec3(1.,.95,.8);
+vec2 mp=q-vec2(.3,.26);float r=length(mp);
+c+=vec3(1.,.88,.62)*exp(-r*14.)*.35;
+c=mix(c,vec3(1.,.93,.72),smoothstep(.04,.036,r)*smoothstep(.033,.038,length(mp-vec2(-.018,.01))));
+float cl=smoothstep(.5,.78,F(q*vec2(3.,13.)+vec2(t*.012,0)))*smoothstep(.06,.14,q.y)*smoothstep(.38,.22,q.y);
+c=mix(c,vec3(.25,.3,.52)+vec3(.5,.4,.3)*exp(-r*7.),cl*.65);
+float k=floor(t/8.),s=fract(t/8.)*6.;vec2 st=q-vec2(H(vec2(k,1.))-.6+s*.35,.42-s*.12),dir=normalize(vec2(.35,-.12));
+float al=dot(st,dir),ac=abs(st.x*dir.y-st.y*dir.x);if(s<1.&&al<0.)c+=exp(-ac*900.+al*25.)*sin(s*3.14);
+c+=(H(q*900.)-.5)*.025;gl_FragColor=vec4(c,1.);}`}),0,0,0);sky.renderOrder=-1;sky.frustumCulled=false;
+for(let i=0;i<26;i++){const s=new T.Sprite(new T.SpriteMaterial({map:dot,color:0x9aa6e0,transparent:true,depthWrite:false,opacity:.1}));s.position.set((i%2?1:-1)*rnd(6,14),.8,8-i*4.6);s.scale.set(18,3.5,1);S.add(s)}
+const spark=snow(700,.07,()=>[rnd(-8,8),rnd(.08,.16),rnd(-100,12)]);
+let fx=null;if(T.UnrealBloomPass){fx=new T.EffectComposer(R);fx.addPass(new T.RenderPass(S,C));fx.addPass(new T.UnrealBloomPass(new T.Vector2(innerWidth/2,innerHeight/2),.25,.6,.9));}
+document.getElementById('shake').onclick=()=>shake=1;
+const K=[[0,3.6,17,0,3,-4],[0,2.8,8,1,2.2,-5],[-1.2,2.6,-9,0,2.4,-26],[0,2.2,-25,0,3.2,-42],[0,2.8,-43,0,.4,-52],[0,3.6,-60,0,4,-96],[0,4.6,-80,-3,4.6,-96],[0,6.5,-71,0,3.4,-96]];
+function size(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.fov=C.aspect<1?72:50;C.updateProjectionMatrix();if(fx)fx.setSize(innerWidth,innerHeight)}
+addEventListener('resize',()=>size());
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,look=new T.Vector3(),clock=new T.Clock();
+let t=0;
+size();R.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);t+=dt;
+p+=(scrollY/max()*7-p)*(still?1:1-Math.exp(-dt*5));ui();
+const i=Math.min(6,Math.floor(p)),f=p-i,e=f*f*(3-2*f),k=K[i].map((v,j)=>v+(K[i+1][j]-v)*e);
+C.position.set(k[0],k[1],k[2]);look.set(k[3],k[4],k[5]);
+if(C.aspect<1){look.x*=.2;if(p<2)C.position.z+=(2-p)*3}
+C.lookAt(look);
+const dark=Math.min(1,p/5);sky.position.copy(C.position);sky.material.uniforms.t.value=still?.5:t;spark.material.opacity=still?.6:.55+.45*Math.sin(t*2.3);S.background.copy(dusk).lerp(night,dark);S.fog.color.copy(S.background);
+const g=Math.max(0,Math.min(1,(p-6.2)/.8));globe.visible=g>0;glass.uniforms.a.value=g;base.material.opacity=rim.material.opacity=g;
+shake*=Math.exp(-dt*.6);globe.position.x=still?0:Math.sin(t*22)*shake*shake*.4;
+inner.material.opacity=g*(.45+shake*.55);inner.material.size=.14+shake*.14;
+if(!still){const a=inner.geometry.attributes.position;for(let j=0;j<a.count;j++){let y=a.getY(j)-dt*(.5+shake*3);if(y<-4)y+=9.5;a.setY(j,y);a.setX(j,a.getX(j)+Math.sin(t*3+j)*dt*(.1+shake*2.5)*(Math.hypot(a.getX(j),y)<5.5?1:0))}a.needsUpdate=true;
+for(const l of layers){l.s.position.z=C.position.z;const q=l.s.geometry.attributes.position;for(let j=0;j<q.count;j++){let y=q.getY(j)-dt*l.v;if(y<0)y+=16;q.setY(j,y);q.setX(j,q.getX(j)+Math.sin(t*.7+j)*dt*.25)}q.needsUpdate=true}
+glows.forEach((s,j)=>{s.material.opacity=s.scale.x<2?.65+.25*Math.sin(t*1.8+j*1.7):s.material.opacity})}
+else layers.forEach(l=>l.s.position.z=C.position.z);
+fx?fx.render():R.render(S,C)})}
+</script></body></html>

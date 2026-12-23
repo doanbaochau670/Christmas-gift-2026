@@ -4,6 +4,8 @@
 <title>Giáng sinh gửi Thầy Thiện</title>
 <meta name="claude:search" content="Thiệp Giáng sinh 3D cuộn trang gửi Thầy Thiện. Cuộn để đi qua căn nhà gỗ, lối mòn ánh đèn, cây thông và quả cầu tuyết.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../music.css">
+<script src="../music.js" defer></script>
 <style>
 :root{color-scheme:dark}
 html,body{margin:0;background:#1E243B;color:#fff;font-family:'Be Vietnam Pro',system-ui,sans-serif}
@@ -30,6 +32,18 @@ button:hover{background:#ffffff1f}button:focus-visible{outline:2px solid #FFAE42
 <p class="t">Chúc công việc giảng dạy của Thầy luôn thuận lợi và gặt hái thật nhiều thành công.</p>
 <div class="t" id="end">Em chúc thầy một Giáng sinh vui vẻ ạ!<button id="shake">Lắc quả cầu tuyết</button></div>
 <div id="track"></div>
+<aside class="music-widget" data-music-widget aria-label="Nhạc Giáng sinh">
+<button class="music-toggle" type="button" data-music-toggle aria-controls="music-panel" aria-expanded="false" aria-pressed="false" aria-label="Phát All I Want for Christmas Is You của Mariah Carey">
+<span class="music-toggle__icon" aria-hidden="true">♫</span><span data-music-label>Phát nhạc</span>
+</button>
+<section class="music-panel" id="music-panel" data-music-panel aria-label="Trình phát nhạc" hidden>
+<div class="music-panel__heading"><div><p class="music-panel__artist">Mariah Carey</p><p class="music-panel__title">All I Want for Christmas Is You</p></div><button class="music-close" type="button" data-music-close aria-label="Đóng trình phát nhạc">×</button></div>
+<div class="music-player"><div data-music-player></div></div>
+<p class="music-status" data-music-status role="status" aria-live="polite">Bài hát chỉ phát khi bạn nhấn Phát.</p>
+<a class="music-official-link" href="https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn" target="_blank" rel="noopener noreferrer">Mở bài hát chính thức trên Spotify</a>
+<a class="music-official-link" href="https://www.youtube.com/watch?v=yXQViqx6GMY" target="_blank" rel="noopener noreferrer">Mở video chính thức trên YouTube</a>
+</section>
+</aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
